@@ -11,6 +11,11 @@ Media, Jagran Josh, Dumpling News, FIBA, and regional outlets. Every
 story carries its date (3 Dec 2026), its source outlet, and an honest
 certainty mark (CONFIRMED = officially verified; REPORTED = press
 report, not yet independently verified).
+
+Rebuilt 3 Dec 2026 to 50 real stories: 12 more dated stories added
+across all seven regions (Nikkei Asia, US Senate, Brazil Issue,
+Peru News, Miami Herald, and the same regional outlets), layout
+tightened so all 50 fit one broadsheet.
 """
 import os
 import struct
@@ -189,6 +194,8 @@ ASIA = [
     ("M5.5 QUAKE OFF WEST SUMATRA, NO TSUNAMI", "INDONESIA ISSUE", "CONFIRMED"),
     ("SINGAPORE PM WONG VISITS HO CHI MINH CITY", "NEWS VIETNAM", "CONFIRMED"),
     ("THAI COSTUME WINS UNESCO HERITAGE LISTING", "NEWS THAI", "CONFIRMED"),
+    ("YEN BREAKS 160 PER DOLLAR, JAPAN WARNS OF BOLD ACTION", "NIKKEI ASIA", "REPORTED"),
+    ("TATA SONS INFUSES RS11,500 CRORE INTO AIR INDIA", "JAGRAN JOSH", "CONFIRMED"),
 ]
 EUROPE = [
     ("RUSSIAN STRIKES KILL 25 IN UKRAINE, EMBASSY HIT", "BBC", "REPORTED"),
@@ -197,6 +204,8 @@ EUROPE = [
     ("EU NAVY BOARDS SUSPECTED RUSSIAN SHADOW SHIP", "EU NAVAL FORCE", "REPORTED"),
     ("UK SANCTIONS 17 RUSSIAN TECH, INTEL NETWORKS", "UK FOREIGN OFFICE", "CONFIRMED"),
     ("GERMANY PLANS $7BN SPACE DEFENCE PACKAGE", "REUTERS", "REPORTED"),
+    ("MICHAEL CAINE DIES AT 93, TWO-TIME OSCAR WINNER", "JAGRAN JOSH", "CONFIRMED"),
+    ("OXFORD NAMES 'SLOPGANDA' WORD OF THE YEAR 2026", "JAGRAN JOSH", "CONFIRMED"),
 ]
 NORTH_AMERICA = [
     ("US HOUSE VOTES TO FORCE RELEASE OF EPSTEIN FILES", "US HOUSE", "CONFIRMED"),
@@ -205,6 +214,8 @@ NORTH_AMERICA = [
     ("NVIDIA CHIEF HUANG GRILLED IN CONGRESS ON CHIPS", "DUMPLING NEWS", "CONFIRMED"),
     ("WARREN BUFFETT, 96, DIES; WORLD PAYS TRIBUTE", "JAGRAN JOSH", "CONFIRMED"),
     ("SOUTHERN CALIFORNIA BRACES FOR FLASH FLOODS", "JAGRAN JOSH", "CONFIRMED"),
+    ("SENATE UNANIMOUSLY PASSES EPSTEIN FILES BILL", "US SENATE", "CONFIRMED"),
+    ("LARGEST WILDLIFE CROSSING OPENS NEAR LOS ANGELES", "USA ISSUE", "CONFIRMED"),
 ]
 SOUTH_AMERICA = [
     ("CHILE FREES FRENCH ATHLETES IN GEOGLYPH CASE", "SUMI NEWS", "CONFIRMED"),
@@ -212,6 +223,8 @@ SOUTH_AMERICA = [
     ("PERU CANDIDATE BELAUNDE SURVIVES CAR SHOOTING", "MIAMI HERALD", "REPORTED"),
     ("BRAZIL GDP FALLS 0.4% IN Q3; IBOVESPA DOWN 2.08%", "BRAZIL ISSUE", "CONFIRMED"),
     ("MERCOSUR SUMMIT OPENS IN MONTEVIDEO", "BRAZIL ISSUE", "CONFIRMED"),
+    ("CHRIS MARTIN CHARITY SHOW FOR AMAZON IN BELEM", "BRAZIL ISSUE", "CONFIRMED"),
+    ("BOLUARTE FACES COMPLAINT IN COFRE CASE", "PERU NEWS", "CONFIRMED"),
 ]
 AFRICA = [
     ("MAURITANIA BOAT TOLL MAY REACH 224 DEAD", "SWARMS NEWS", "REPORTED"),
@@ -219,6 +232,7 @@ AFRICA = [
     ("SENEGAL URGES TIKTOK TO REMOVE BOAT POSTS", "W3SPACE", "CONFIRMED"),
     ("EGYPT COURT ORDERS PAYOUT TO HAFEZ HEIRS", "NEWS EGYPT", "CONFIRMED"),
     ("MOROCCO HOSTS INVESTMENT FORUM IN NADOR", "NEWS MOROCCO", "CONFIRMED"),
+    ("CONGO COBALT BAN HURTS ARTISANAL MINERS", "REUTERS", "REPORTED"),
 ]
 MIDDLE_EAST = [
     ("UN: WAR CRIMES BY ISRAEL IN LEBANON POSSIBLE", "UN INQUIRY", "REPORTED"),
@@ -226,12 +240,15 @@ MIDDLE_EAST = [
     ("TWO MSF STAFF KILLED IN STRIKE ON GAZA CLINIC", "THE AIR MEDIA", "REPORTED"),
     ("SAUDI COALITION SHOOTS DOWN DRONE IN WEST", "W3SPACE", "CONFIRMED"),
     ("IRAN USED STARLINK IN ATTACKS ON US FORCES", "WASHINGTON POST", "REPORTED"),
+    ("TWO PALESTINIAN TEENS KILLED IN WEST BANK", "MIAMI HERALD", "REPORTED"),
+    ("EISENKOT NEARS DEAL TO REPLACE NETANYAHU AS PM", "JAGRAN JOSH", "CONFIRMED"),
 ]
 OCEANIA = [
     ("PNG REJECTS BOUGAINVILLE INDEPENDENCE BID", "DUMPLING NEWS", "CONFIRMED"),
     ("AUSTRALIA HIKES STUDENT VISA FEE TO A$4,000", "JAGRAN JOSH", "CONFIRMED"),
     ("NZ SURVIVE SAMOA SCARE AT FIBA U15 CUP", "FIBA", "CONFIRMED"),
     ("IKEA NZ PASSES NZ$200M IN YEAR ONE", "NEW ZEALAND NEWS", "REPORTED"),
+    ("AUSTRALIA GDP GROWS 0.3% IN Q3, WAGE GROWTH SLOWS", "NIKKEI ASIA", "CONFIRMED"),
 ]
 
 COLUMNS = [
@@ -242,37 +259,37 @@ COLUMNS = [
 TOTAL = sum(len(s) for col in COLUMNS for _, s in col)
 
 # ---------------------------------------------------------------- masthead
-fill(0, 0, W, 104, NAVY)
-hline(0, W - 1, 104, RED, 4)
+fill(0, 0, W, 88, NAVY)
+hline(0, W - 1, 88, RED, 4)
 # small drawn globe, right side of masthead
-circle(918, 52, 36, WHITE)
-ellipse(918, 52, 36, 14, WHITE)
-ellipse(918, 52, 14, 36, WHITE)
-hline(882, 954, 52, WHITE, 1)
-vline(918, 16, 88, WHITE, 1)
-text("THE WORLD", 28, 14, 6, WHITE)
-text("THURSDAY 3 DECEMBER 2026", 30, 62, 3, (232, 196, 106))
-text("ONE DAY  -  SEVEN REGIONS  -  38 STORIES", 30, 88, 1, (200, 205, 220))
+circle(918, 46, 32, WHITE)
+ellipse(918, 46, 32, 12, WHITE)
+ellipse(918, 46, 12, 32, WHITE)
+hline(886, 950, 46, WHITE, 1)
+vline(918, 14, 78, WHITE, 1)
+text("THE WORLD", 28, 10, 6, WHITE)
+text("THURSDAY 3 DECEMBER 2026", 30, 56, 3, (232, 196, 106))
+text("ONE DAY  -  SEVEN REGIONS  -  50 STORIES", 30, 80, 1, (200, 205, 220))
 
 # ticker strip: the day's three biggest stories
 tick = "KIM IN BEIJING  *  25 KILLED IN UKRAINE STRIKES  *  BUFFETT DEAD AT 96"
-text(tick, (W - tw(tick, 2)) // 2, 116, 2, RED)
-hline(16, W - 17, 136, RULE, 1)
+text(tick, (W - tw(tick, 2)) // 2, 96, 2, RED)
+hline(16, W - 17, 118, RULE, 1)
 
 # ---------------------------------------------------------------- columns
 COL_X = [16, 352, 688]
 COL_W = 320
-TOP = 148
+TOP = 126
 FOOT_Y = 992
 
 
 def draw_region(x, y, name, stories):
     n = len(stories)
     header = "%s - %d STORIES" % (name, n)
-    fill(x, y, COL_W, 26, NAVY)
-    text(header, x + 8, y + 6, 2, WHITE)
-    hline(x, x + COL_W - 1, y + 26, RED, 3)
-    y += 31
+    fill(x, y, COL_W, 22, NAVY)
+    text(header, x + 8, y + 4, 2, WHITE)
+    hline(x, x + COL_W - 1, y + 22, RED, 3)
+    y += 25
     for headline, source, cert in stories:
         lines = wrap(headline, COL_W - 8, 2)
         for ln in lines:
@@ -280,9 +297,9 @@ def draw_region(x, y, name, stories):
             y += 15
         meta = "3 DEC 2026 - %s - %s" % (source, cert)
         text(meta, x + 4, y, 1, GREY)
-        y += 13
+        y += 8
         hline(x, x + COL_W - 1, y, RULE, 1)
-        y += 7
+        y += 2
     return y
 
 
@@ -290,7 +307,7 @@ for ci, col in enumerate(COLUMNS):
     y = TOP
     for name, stories in col:
         y = draw_region(COL_X[ci], y, name, stories)
-        y += 10
+        y += 8
     print("column %d ends at y=%d (limit %d)" % (ci + 1, y, FOOT_Y - 8))
     if y > FOOT_Y - 8:
         print("WARNING: column %d overflows the footer" % (ci + 1))
